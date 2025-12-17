@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dumanaltı Tekel Bayi</title>
+
+<style>
+    body {
+        background: radial-gradient(circle, #1a1a1a, #000);
+        color: #fff;
+        font-family: 'Arial Black', Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    /* LOGO */
+    .logo {
+        font-size: 48px;
+        margin-bottom: 40px;
+        letter-spacing: 3px;
+        color: #ff0000;
+        text-shadow:
+            0 0 5px #ff0000,
+            0 0 10px #ff0000,
+            0 0 20px #ff0000,
+            0 0 40px #990000;
+    }
+
+    /* TIMER */
+    .timer {
+        font-size: 90px;
+        margin-bottom: 40px;
+        font-family: 'Courier New', monospace;
+        text-shadow: 0 0 15px #0f0;
+    }
+
+    /* BUTTONS */
+    .buttons {
+        display: flex;
+        gap: 25px;
+    }
+
+    button {
+        padding: 15px 40px;
+        font-size: 22px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .stop {
+        background: #c0392b;
+        color: #fff;
+    }
+
+    .reset {
+        background: #2980b9;
+        color: #fff;
+    }
+
+    .result {
+        margin-top: 30px;
+        font-size: 32px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="logo">DUMANALTI TEKEL BAYİ</div>
+
+<div class="timer" id="timer">00:00:000</div>
+
+<div class="buttons">
+    <button class="stop" onclick="stopTimer()">DURDUR</button>
+    <button class="reset" onclick="resetTimer()">SIFIRLA</button>
+</div>
+
+<div class="result" id="result"></div>
+
+<script>
+    let totalMs = 0;
+    let interval = null;
+    let running = false;
+
+    function startTimer() {
+        if (running) return;
+        running = true;
+
+        interval = setInterval(() => {
+            totalMs += 10; // 10 milisaniye artış
+            updateDisplay();
+        }, 10);
+    }
+
+    function stopTimer() {
+        if (!running) return;
+
+        clearInterval(interval);
+        running = false;
+
+        if (totalMs === 600000) { // 10:00:000
+            document.getElementById("result").innerText = "🎉 KAZANDIN!";
+        } else {
+            document.getElementById("result").innerText =
+                "❌ KAYBETTİN! (" + formatTime(totalMs) + ")";
+        }
+    }
+
+    function resetTimer() {
+        clearInterval(interval);
+        totalMs = 0;
+        running = false;
+        document.getElementById("timer").innerText = "00:00:000";
+        document.getElementById("result").innerText = "";
+        startTimer();
+    }
+
+    function updateDisplay() {
+        document.getElementById("timer").innerText = formatTime(totalMs);
+    }
+
+    function formatTime(ms) {
+        let minutes = Math.floor(ms / 60000);
+        let seconds = Math.floor((ms % 60000) / 1000);
+        let millis = ms % 1000;
+
+        return (
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0") + ":" +
+            String(millis).padStart(3, "0")
+        );
+    }
+
+    // Otomatik başlat
+    startTimer();
+</script>
+
+</body>
+</html>
